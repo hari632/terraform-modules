@@ -12,3 +12,11 @@ module "dev_infrastructure" {
   key_name            = var.key_name
   environment        = "dev"
 }
+resource "aws_s3_bucket" "workspace_bucket" {
+  bucket = "hari-workspace-${terraform.workspace}"
+
+  tags = {
+    Name        = "workspace-${terraform.workspace}"
+    Environment = terraform.workspace
+  }
+}
